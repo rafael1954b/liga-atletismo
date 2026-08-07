@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liga de Atletismo</title>
+<style>
+  :root{
+    --navy:#142850;
+    --navy-dark:#0c1a35;
+    --orange:#FF6B35;
+    --orange-dark:#e4551f;
+    --bg:#F3F5F9;
+    --card:#ffffff;
+    --border:#E2E6EE;
+    --text:#1C2333;
+    --muted:#6B7385;
+    --gold:#D4AF37;
+    --silver:#9AA3B2;
+    --bronze:#B0692F;
+    --green:#1E9E62;
+    --red:#D64545;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  header{
+    background:linear-gradient(120deg,var(--navy),var(--navy-dark));
+    color:#fff;
+    padding:22px 28px;
+  }
+  header h1{margin:0 0 2px;font-size:1.5rem;}
+  header p{margin:0;color:#B9C3DA;font-size:.9rem;}
+
+  nav{
+    display:flex;
+    gap:4px;
+    background:var(--navy-dark);
+    padding:0 20px;
+    overflow-x:auto;
+  }
+  nav button{
+    background:transparent;
+    border:none;
+    color:#B9C3DA;
+    padding:14px 18px;
+    font-size:.95rem;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+  }
+  nav button:hover{color:#fff;}
+  nav button.active{
+    color:#fff;
+    border-bottom-color:var(--orange);
+    font-weight:600;
+  }
+
+  main{max-width:1100px;margin:0 auto;padding:24px 20px 60px;}
+  section{display:none;}
+  section.active{display:block;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(20,40,80,.05);
+  }
+  .card h2{margin-top:0;font-size:1.1rem;}
+  .card h3{font-size:.95rem;color:var(--muted);margin:0 0 12px;text-transform:uppercase;letter-spacing:.04em;}
+
+  .form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+    align-items:end;
+  }
+  label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px;}
+  input[type=text],input[type=number],select{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:.95rem;
+    background:#fff;
+    color:var(--text);
+  }
+  input:focus,select:focus{outline:2px solid var(--orange);outline-offset:1px;}
+
+  button.btn{
+    background:var(--orange);
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:.9rem;
+    font-weight:600;
+    cursor:pointer;
+  }
+  button.btn:hover{background:var(--orange-dark);}
+  button.btn.secondary{background:var(--navy);}
+  button.btn.secondary:hover{background:var(--navy-dark);}
+  button.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--border);}
+  button.btn.ghost:hover{background:#EEF1F7;}
+  button.btn.danger{background:#fff;color:var(--red);border:1px solid #F3CACA;}
+  button.btn.danger:hover{background:#FEF0F0;}
+  button.btn.small{padding:6px 10px;font-size:.8rem;}
+
+  table{width:100%;border-collapse:collapse;font-size:.9rem;}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);}
+  th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;}
+  tr:last-child td{border-bottom:none;}
+  .table-wrap{overflow-x:auto;}
+
+  .pill{
+    display:inline-block;
+    padding:2px 9px;
+    border-radius:999px;
+    font-size:.75rem;
+    font-weight:600;
+  }
+  .pill.F{background:#FBE3EE;color:#B0225C;}
+  .pill.M{background:#DCEBFB;color:#1C5CAF;}
+
+  .empty{color:var(--muted);font-style:italic;padding:14px 0;}
+
+  .checkbox-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:8px;
+    margin-top:10px;
+  }
+  .check-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 10px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:#FAFBFD;
+  }
+  .check-item input{width:16px;height:16px;}
+  .check-item label{margin:0;font-size:.88rem;color:var(--text);cursor:pointer;}
+
+  .subtabs{display:flex;gap:6px;margin-bottom:14px;}
+  .subtabs button{
+    padding:7px 16px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:#fff;
+    cursor:pointer;
+    font-size:.85rem;
+    color:var(--muted);
+  }
+  .subtabs button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+  .pos{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:28px;height:28px;
+    border-radius:50%;
+    font-weight:700;
+    font-size:.85rem;
+    color:#fff;
+    background:var(--muted);
+  }
+  .pos.p1{background:var(--gold);}
+  .pos.p2{background:var(--silver);}
+  .pos.p3{background:var(--bronze);}
+
+  .row-actions{display:flex;gap:6px;}
+  .toast{
+    position:fixed;bottom:20px;right:20px;
+    background:var(--navy);color:#fff;
+    padding:12px 18px;border-radius:8px;
+    font-size:.9rem;
+    box-shadow:0 4px 14px rgba(0,0,0,.2);
+    opacity:0;transform:translateY(10px);
+    transition:.25s;pointer-events:none;
+    z-index:50;
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  .hint{font-size:.78rem;color:var(--muted);margin-top:6px;}
+  .flex-between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+
+  @media print{
+    header,nav,.no-print{display:none !important;}
+    section{display:block !important;}
+    body{background:#fff;}
+    .card{box-shadow:none;border:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏃 Liga de Atletismo</h1>
+  <p>Registro de atletas, inscripciones por prueba y ranking de resultados</p>
+</header>
+
+<nav id="mainNav" class="no-print">
+  <button data-tab="atletas" class="active">Atletas</button>
+  <button data-tab="inscripciones">Inscripciones</button>
+  <button data-tab="resultados">Resultados</button>
+  <button data-tab="ranking">Ranking</button>
+</nav>
+
+<main>
+
+  <!-- ATLETAS -->
+  <section id="tab-atletas" class="active">
+    <div class="card">
+      <h2>Registrar atleta</h2>
+      <div class="form-grid">
+        <div>
+          <label>Nombres</label>
+          <input type="text" id="in-nombres" placeholder="Ej: Ana María">
+        </div>
+        <div>
+          <label>Apellidos</label>
+          <input type="text" id="in-apellidos" placeholder="Ej: Pérez Gómez">
+        </div>
+        <div>
+          <label>Edad</label>
+          <input type="number" id="in-edad" min="1" max="99" placeholder="Ej: 14">
+        </div>
+        <div>
+          <label>Rama</label>
+          <select id="in-rama">
+            <option value="F">Femenino</option>
+            <option value="M">Masculino</option>
+          </select>
+        </div>
+        <div>
+          <label>Club / Equipo (opcional)</label>
+          <input type="text" id="in-club" placeholder="Ej: Bolívar">
+        </div>
+        <div>
+          <button class="btn" onclick="agregarAtleta()">Agregar atleta</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex-between">
+        <h2>Atletas registrados</h2>
+        <input type="text" id="buscar-atleta" placeholder="Buscar por nombre o club..." style="max-width:220px" oninput="renderAtletas()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nombre</th><th>Edad</th><th>Rama</th><th>Club</th><th>Pruebas inscritas</th><th class="no-print">Acciones</th></tr>
+          </thead>
+          <tbody id="tbl-atletas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSCRIPCIONES -->
+  <section id="tab-inscripciones">
+    <div class="card">
+      <h2>Inscribir atleta en pruebas</h2>
+      <label>Selecciona un atleta</label>
+      <select id="sel-atleta-insc" onchange="renderInscripcionPanel()"></select>
+      <div id="panel-inscripcion"></div>
+    </div>
+
+    <div class="card">
+      <h2>Resumen de inscripciones por prueba</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Prueba</th><th>Rama</th><th># Inscritos</th></tr></thead>
+          <tbody id="tbl-resumen-insc"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section id="tab-resultados">
+    <div class="card">
+      <h2>Registrar resultados</h2>
+      <div class="form-grid" style="margin-bottom:6px;">
+        <div>
+          <label>Prueba</label>
+          <select id="sel-evento-res" onchange="onCambioEventoResultados()"></select>
+        </div>
+      </div>
+      <div id="subtabs-rama-res" class="subtabs"></div>
+      <div id="panel-resultados"></div>
+    </div>
+  </section>
+
+  <!-- RANKING -->
+  <section id="tab-ranking">
+    <div class="card">
+      <div class="flex-between">
+        <h2>Ranking por prueba</h2>
+        <button class="btn ghost no-print" onclick="window.print()">Imprimir</button>
+      </div>
+      <div class="form-grid" style="margin-bottom:6px;">
+        <div>
+          <label>Prueba</label>
+          <select id="sel-evento-rank" onchange="onCambioEventoRanking()"></select>
+        </div>
+      </div>
+      <div id="subtabs-rama-rank" class="subtabs"></div>
+      <div class="form-grid" style="margin-bottom:14px;max-width:260px;">
+        <div>
+          <label>Categoría (edad)</label>
+          <select id="sel-edad-rank" onchange="setEdadRanking(this.value)"></select>
+        </div>
+      </div>
+      <div id="panel-ranking"></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ---------- Datos fijos de pruebas ---------- */
+const EVENTOS = [
+  {id:1,  nombre:'100 metros planos',   rama:'FM', tipo:'tiempo'},
+  {id:2,  nombre:'100 metros vallas',   rama:'F',  tipo:'tiempo'},
+  {id:3,  nombre:'110 metros vallas',   rama:'M',  tipo:'tiempo'},
+  {id:4,  nombre:'200 metros planos',   rama:'FM', tipo:'tiempo'},
+  {id:5,  nombre:'400 metros planos',   rama:'FM', tipo:'tiempo'},
+  {id:6,  nombre:'400 metros vallas',   rama:'FM', tipo:'tiempo'},
+  {id:7,  nombre:'800 metros planos',   rama:'FM', tipo:'tiempo'},
+  {id:8,  nombre:'1500 metros planos',  rama:'FM', tipo:'tiempo'},
+  {id:9,  nombre:'Salto con pértiga',   rama:'FM', tipo:'marca', unidad:'m'},
+  {id:10, nombre:'Salto largo',         rama:'FM', tipo:'marca', unidad:'m'},
+  {id:11, nombre:'Salto alto',          rama:'FM', tipo:'marca', unidad:'m'},
+  {id:12, nombre:'Salto triple',        rama:'FM', tipo:'marca', unidad:'m'},
+  {id:13, nombre:'Impulsión bala',      rama:'FM', tipo:'marca', unidad:'m'},
+  {id:14, nombre:'Lanzamiento disco',   rama:'FM', tipo:'marca', unidad:'m'},
+  {id:15, nombre:'Lanzamiento jabalina',rama:'FM', tipo:'marca', unidad:'m'},
+];
+const eventoById = id => EVENTOS.find(e => e.id === Number(id));
+const ramaLabel = r => r === 'F' ? 'Femenino' : 'Masculino';
+
+/* ---------- Estado persistente ---------- */
+const STORAGE_KEY = 'liga_atletismo_v1';
+let state = cargarEstado();
+
+function cargarEstado(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return { atletas: [], inscripciones: [], resultados: [] };
+}
+function guardarEstado(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+function nuevoId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+/* ---------- Navegación ---------- */
+document.getElementById('mainNav').addEventListener('click', e=>{
+  const btn = e.target.closest('button[data-tab]');
+  if(!btn) return;
+  cambiarTab(btn.dataset.tab);
+});
+function cambiarTab(tab){
+  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active', s.id === 'tab-'+tab));
+  if(tab==='inscripciones'){ renderSelectAtletasInsc(); renderResumenInscripciones(); }
+  if(tab==='resultados'){ onCambioEventoResultados(); }
+  if(tab==='ranking'){ onCambioEventoRanking(); }
+}
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ================= ATLETAS ================= */
+function agregarAtleta(){
+  const nombres = document.getElementById('in-nombres').value.trim();
+  const apellidos = document.getElementById('in-apellidos').value.trim();
+  const edadTexto = document.getElementById('in-edad').value.trim();
+  const rama = document.getElementById('in-rama').value;
+  const club = document.getElementById('in-club').value.trim();
+  const edad = parseInt(edadTexto, 10);
+  if(!nombres || !apellidos){
+    toast('Ingresa nombres y apellidos');
+    return;
+  }
+  if(!edadTexto || isNaN(edad) || edad<=0){
+    toast('Ingresa una edad válida');
+    return;
+  }
+  state.atletas.push({ id: nuevoId(), nombres, apellidos, edad, rama, club });
+  guardarEstado();
+  document.getElementById('in-nombres').value = '';
+  document.getElementById('in-apellidos').value = '';
+  document.getElementById('in-edad').value = '';
+  document.getElementById('in-club').value = '';
+  renderAtletas();
+  renderSelectAtletasInsc();
+  toast('Atleta agregado');
+}
+
+function eliminarAtleta(id){
+  if(!confirm('¿Eliminar este atleta? También se eliminarán sus inscripciones y resultados.')) return;
+  state.atletas = state.atletas.filter(a=>a.id!==id);
+  state.inscripciones = state.inscripciones.filter(i=>i.atletaId!==id);
+  state.resultados = state.resultados.filter(r=>r.atletaId!==id);
+  guardarEstado();
+  renderAtletas();
+  renderSelectAtletasInsc();
+}
+
+function renderAtletas(){
+  const q = (document.getElementById('buscar-atleta')?.value || '').toLowerCase();
+  const tbody = document.getElementById('tbl-atletas');
+  const lista = state.atletas
+    .filter(a => (a.nombres+' '+a.apellidos+' '+a.club).toLowerCase().includes(q))
+    .sort((a,b)=> (a.apellidos+a.nombres).localeCompare(b.apellidos+b.nombres));
+
+  if(lista.length===0){
+    tbody.innerHTML = `<tr><td colspan="6" class="empty">Sin atletas registrados</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = lista.map(a=>{
+    const nInsc = state.inscripciones.filter(i=>i.atletaId===a.id).length;
+    return `<tr>
+      <td>${a.nombres} ${a.apellidos}</td>
+      <td>${a.edad ?? '-'}</td>
+      <td><span class="pill ${a.rama}">${ramaLabel(a.rama)}</span></td>
+      <td>${a.club || '-'}</td>
+      <td>${nInsc}</td>
+      <td class="no-print">
+        <div class="row-actions">
+          <button class="btn ghost small" onclick="irAInscribir('${a.id}')">Inscribir</button>
+          <button class="btn danger small" onclick="eliminarAtleta('${a.id}')">Eliminar</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function irAInscribir(atletaId){
+  cambiarTab('inscripciones');
+  document.getElementById('sel-atleta-insc').value = atletaId;
+  renderInscripcionPanel();
+}
+
+/* ================= INSCRIPCIONES ================= */
+function renderSelectAtletasInsc(){
+  const sel = document.getElementById('sel-atleta-insc');
+  const prev = sel.value;
+  const lista = [...state.atletas].sort((a,b)=>(a.apellidos+a.nombres).localeCompare(b.apellidos+b.nombres));
+  sel.innerHTML = lista.length
+    ? lista.map(a=>`<option value="${a.id}">${a.apellidos} ${a.nombres} (${ramaLabel(a.rama)}, ${a.edad} años)</option>`).join('')
+    : `<option value="">-- No hay atletas registrados --</option>`;
+  if(lista.some(a=>a.id===prev)) sel.value = prev;
+  renderInscripcionPanel();
+}
+
+function renderInscripcionPanel(){
+  const panel = document.getElementById('panel-inscripcion');
+  const atletaId = document.getElementById('sel-atleta-insc').value;
+  const atleta = state.atletas.find(a=>a.id===atletaId);
+  if(!atleta){
+    panel.innerHTML = `<p class="empty">Registra un atleta primero.</p>`;
+    return;
+  }
+  const elegibles = EVENTOS.filter(ev => ev.rama === 'FM' || ev.rama === atleta.rama);
+  const inscritos = new Set(state.inscripciones.filter(i=>i.atletaId===atletaId).map(i=>i.eventoId));
+
+  panel.innerHTML = `
+    <h3 style="margin-top:18px;">Pruebas disponibles para ${ramaLabel(atleta.rama)}, ${atleta.edad} años</h3>
+    <div class="checkbox-grid">
+      ${elegibles.map(ev=>`
+        <div class="check-item">
+          <input type="checkbox" id="chk-ev-${ev.id}" value="${ev.id}" ${inscritos.has(ev.id)?'checked':''}>
+          <label for="chk-ev-${ev.id}">${ev.nombre}</label>
+        </div>
+      `).join('')}
+    </div>
+    <button class="btn" style="margin-top:14px;" onclick="guardarInscripciones('${atletaId}')">Guardar inscripciones</button>
+  `;
+}
+
+function guardarInscripciones(atletaId){
+  const atleta = state.atletas.find(a=>a.id===atletaId);
+  const elegibles = EVENTOS.filter(ev => ev.rama === 'FM' || ev.rama === atleta.rama);
+  const seleccionados = elegibles
+    .filter(ev => document.getElementById('chk-ev-'+ev.id)?.checked)
+    .map(ev=>ev.id);
+
+  // quitar inscripciones no marcadas (y sus resultados)
+  state.inscripciones = state.inscripciones.filter(i=>{
+    if(i.atletaId !== atletaId) return true;
+    const seguir = seleccionados.includes(i.eventoId);
+    if(!seguir) state.resultados = state.resultados.filter(r=>!(r.atletaId===atletaId && r.eventoId===i.eventoId));
+    return seguir;
+  });
+  // agregar nuevas
+  seleccionados.forEach(eventoId=>{
+    const existe = state.inscripciones.some(i=>i.atletaId===atletaId && i.eventoId===eventoId);
+    if(!existe) state.inscripciones.push({ atletaId, eventoId });
+  });
+
+  guardarEstado();
+  renderAtletas();
+  renderResumenInscripciones();
+  toast('Inscripciones guardadas');
+}
+
+function renderResumenInscripciones(){
+  const tbody = document.getElementById('tbl-resumen-insc');
+  const filas = [];
+  EVENTOS.forEach(ev=>{
+    const ramas = ev.rama === 'FM' ? ['F','M'] : [ev.rama];
+    ramas.forEach(r=>{
+      const n = state.inscripciones.filter(i=>{
+        if(i.eventoId!==ev.id) return false;
+        const at = state.atletas.find(a=>a.id===i.atletaId);
+        return at && at.rama===r;
+      }).length;
+      filas.push({ev, r, n});
+    });
+  });
+  tbody.innerHTML = filas.map(f=>`
+    <tr>
+      <td>${f.ev.nombre}</td>
+      <td><span class="pill ${f.r}">${ramaLabel(f.r)}</span></td>
+      <td>${f.n}</td>
+    </tr>
+  `).join('');
+}
+
+/* ================= RESULTADOS ================= */
+function poblarSelectEventos(selectId){
+  const sel = document.getElementById(selectId);
+  sel.innerHTML = EVENTOS.map(ev=>`<option value="${ev.id}">${ev.nombre}</option>`).join('');
+}
+poblarSelectEventos('sel-evento-res');
+poblarSelectEventos('sel-evento-rank');
+
+let ramaActivaResultados = 'F';
+let ramaActivaRanking = 'F';
+let edadActivaRanking = 'ALL';
+
+function onCambioEventoResultados(){
+  const ev = eventoById(document.getElementById('sel-evento-res').value);
+  const ramas = ev.rama === 'FM' ? ['F','M'] : [ev.rama];
+  if(!ramas.includes(ramaActivaResultados)) ramaActivaResultados = ramas[0];
+  const cont = document.getElementById('subtabs-rama-res');
+  cont.innerHTML = ramas.map(r=>`<button class="${r===ramaActivaResultados?'active':''}" onclick="setRamaResultados('${r}')">${ramaLabel(r)}</button>`).join('');
+  renderPanelResultados();
+}
+function setRamaResultados(r){ ramaActivaResultados = r; onCambioEventoResultados(); }
+
+function parseMarca(texto, tipo){
+  texto = (texto||'').trim();
+  if(texto==='') return null;
+  if(tipo==='tiempo'){
+    // formatos aceptados: ss.cc  o  mm:ss.cc
+    const m = texto.match(/^(\d{1,2}):(\d{1,2}(?:\.\d+)?)$/);
+    if(m) return parseInt(m[1],10)*60 + parseFloat(m[2]);
+    const v = parseFloat(texto.replace(',','.'));
+    return isNaN(v) ? NaN : v;
+  }else{
+    const v = parseFloat(texto.replace(',','.'));
+    return isNaN(v) ? NaN : v;
+  }
+}
+function formatoAyuda(tipo){
+  return tipo==='tiempo' ? 'Formato: segundos (ej. 11.45) o mm:ss.cc (ej. 1:58.30)' : 'Ingresa la marca en metros (ej. 6.20)';
+}
+
+function renderPanelResultados(){
+  const panel = document.getElementById('panel-resultados');
+  const ev = eventoById(document.getElementById('sel-evento-res').value);
+  const inscritos = state.inscripciones
+    .filter(i=>i.eventoId===ev.id)
+    .map(i=>state.atletas.find(a=>a.id===i.atletaId))
+    .filter(a=>a && a.rama===ramaActivaResultados)
+    .sort((a,b)=>(a.apellidos+a.nombres).localeCompare(b.apellidos+b.nombres));
+
+  if(inscritos.length===0){
+    panel.innerHTML = `<p class="empty">No hay atletas inscritos en esta prueba/rama. Ve a la pestaña Inscripciones.</p>`;
+    return;
+  }
+
+  panel.innerHTML = `
+    <p class="hint">${formatoAyuda(ev.tipo)}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Atleta</th><th>Edad</th><th>Club</th><th>Marca (${ev.tipo==='tiempo'?'tiempo':'metros'})</th><th class="no-print"></th></tr></thead>
+        <tbody>
+          ${inscritos.map(a=>{
+            const res = state.resultados.find(r=>r.atletaId===a.id && r.eventoId===ev.id);
+            return `<tr>
+              <td>${a.nombres} ${a.apellidos}</td>
+              <td>${a.edad ?? '-'}</td>
+              <td>${a.club||'-'}</td>
+              <td><input type="text" id="marca-${a.id}" value="${res?res.texto:''}" placeholder="${ev.tipo==='tiempo'?'ej. 11.45':'ej. 6.20'}" style="max-width:140px"></td>
+              <td class="no-print"><button class="btn small" onclick="guardarMarca('${a.id}', ${ev.id})">Guardar</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function guardarMarca(atletaId, eventoId){
+  const ev = eventoById(eventoId);
+  const input = document.getElementById('marca-'+atletaId);
+  const texto = input.value.trim();
+  state.resultados = state.resultados.filter(r=>!(r.atletaId===atletaId && r.eventoId===eventoId));
+  if(texto!==''){
+    const valor = parseMarca(texto, ev.tipo);
+    if(valor===null || isNaN(valor)){
+      toast('Marca inválida');
+      return;
+    }
+    state.resultados.push({ atletaId, eventoId, valor, texto });
+  }
+  guardarEstado();
+  toast('Resultado guardado');
+}
+
+/* ================= RANKING ================= */
+function onCambioEventoRanking(){
+  const ev = eventoById(document.getElementById('sel-evento-rank').value);
+  const ramas = ev.rama === 'FM' ? ['F','M'] : [ev.rama];
+  if(!ramas.includes(ramaActivaRanking)) ramaActivaRanking = ramas[0];
+  const cont = document.getElementById('subtabs-rama-rank');
+  cont.innerHTML = ramas.map(r=>`<button class="${r===ramaActivaRanking?'active':''}" onclick="setRamaRanking('${r}')">${ramaLabel(r)}</button>`).join('');
+  poblarSelectEdadRanking(ev);
+  renderPanelRanking();
+}
+function setRamaRanking(r){ ramaActivaRanking = r; edadActivaRanking = 'ALL'; onCambioEventoRanking(); }
+function setEdadRanking(v){ edadActivaRanking = v; renderPanelRanking(); }
+
+function poblarSelectEdadRanking(ev){
+  const sel = document.getElementById('sel-edad-rank');
+  const edades = [...new Set(
+    state.resultados
+      .filter(r=>r.eventoId===ev.id)
+      .map(r=>state.atletas.find(a=>a.id===r.atletaId))
+      .filter(a=>a && a.rama===ramaActivaRanking && a.edad!=null)
+      .map(a=>a.edad)
+  )].sort((a,b)=>a-b);
+
+  const prev = edadActivaRanking;
+  sel.innerHTML = `<option value="ALL">Todas las edades</option>` +
+    edades.map(e=>`<option value="${e}">${e} años</option>`).join('');
+  edadActivaRanking = edades.includes(Number(prev)) || prev==='ALL' ? prev : 'ALL';
+  sel.value = edadActivaRanking;
+}
+
+function formatoMarca(valor, tipo){
+  if(tipo==='tiempo'){
+    if(valor>=60){
+      const min = Math.floor(valor/60);
+      const seg = (valor - min*60).toFixed(2);
+      return `${min}:${seg.padStart(5,'0')}`;
+    }
+    return valor.toFixed(2)+' s';
+  }
+  return valor.toFixed(2)+' m';
+}
+
+function renderPanelRanking(){
+  const panel = document.getElementById('panel-ranking');
+  const ev = eventoById(document.getElementById('sel-evento-rank').value);
+
+  const filas = state.resultados
+    .filter(r=>r.eventoId===ev.id)
+    .map(r=>({ r, atleta: state.atletas.find(a=>a.id===r.atletaId) }))
+    .filter(x=>x.atleta && x.atleta.rama===ramaActivaRanking)
+    .filter(x=> edadActivaRanking==='ALL' || x.atleta.edad===Number(edadActivaRanking));
+
+  filas.sort((a,b)=> ev.tipo==='tiempo' ? a.r.valor - b.r.valor : b.r.valor - a.r.valor);
+
+  if(filas.length===0){
+    panel.innerHTML = `<p class="empty">Todavía no hay resultados registrados para esta prueba/rama/categoría.</p>`;
+    return;
+  }
+
+  panel.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pos.</th><th>Atleta</th><th>Edad</th><th>Club</th><th>Marca</th></tr></thead>
+        <tbody>
+          ${filas.map((x,i)=>{
+            const pos = i+1;
+            const cls = pos===1?'p1':pos===2?'p2':pos===3?'p3':'';
+            return `<tr>
+              <td><span class="pos ${cls}">${pos}</span></td>
+              <td>${x.atleta.nombres} ${x.atleta.apellidos}</td>
+              <td>${x.atleta.edad ?? '-'}</td>
+              <td>${x.atleta.club||'-'}</td>
+              <td>${formatoMarca(x.r.valor, ev.tipo)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ---------- Inicio ---------- */
+renderAtletas();
+renderSelectAtletasInsc();
+onCambioEventoResultados();
+onCambioEventoRanking();
+</script>
+</body>
+</html>
